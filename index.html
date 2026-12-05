@@ -292,6 +292,31 @@ a.k[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
 .indice-o { display: flex; flex-wrap: wrap; gap: .375rem; margin: .5rem 0 0; }
 .indice-o .k { min-height: 2.25rem; font-weight: 400; }
 .fila.orden-f .par { grid-template-columns: 7rem 1fr; }
+.plantillas-v [id^="o-"], .plantillas-v [id^="g-"] { scroll-margin-top: 4.25rem; }
+.normas, .trampas { list-style: none; margin: 0; padding: 0; display: grid; gap: .625rem; }
+.norma h3, .plantilla h3 { display: flex; align-items: center; gap: .5rem; margin: 0 0 .5rem; font-size: 1.0625rem; }
+.num { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border-radius: .5rem; background: var(--azul-fondo); color: var(--txt); font: 700 .9375rem/1 'F1 Mono', ui-monospace, monospace; }
+.ej { display: flex; gap: .5rem; align-items: flex-start; margin: .25rem 0; border-radius: .5rem; padding: .375rem .5rem; }
+.ej.bien { background: var(--verde-fondo); } .ej.bien .ic { color: var(--verde); }
+.ej.mal { background: var(--rojo-fondo); } .ej.mal .ic { color: var(--rojo); }
+.sits { display: grid; gap: .375rem; margin: .5rem 0 .75rem; }
+.sits .k.ancha { min-height: 2.75rem; }
+.plantilla { margin: .625rem 0; }
+.plantilla .cuando { margin: 0 0 .25rem; }
+.plantilla .para-p { margin: 0 0 .5rem; color: var(--tenue); font-size: .9375rem; }
+.texto-pl { border: 1px solid var(--linea); border-radius: .625rem; padding: .5rem .625rem; margin-top: .625rem; }
+.plantilla .aviso { margin: .375rem 0; }
+.texto-pl h4 { margin: 0 0 .375rem; font-size: 1rem; }
+.campo { margin: .375rem 0 .625rem; }
+.campo .et { display: block; color: var(--tenue); font-size: .8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; margin-bottom: .25rem; }
+.caja { background: var(--sup2); border: 1px solid var(--linea); border-radius: .5rem; padding: .5rem .625rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.asunto-p { font-weight: 700; }
+mark.hueco { background: var(--ambar-fondo); color: var(--txt); border-bottom: 2px dashed var(--ambar); border-radius: .25rem; padding: 0 .125rem; font-weight: 700; }
+.botones-p { display: flex; flex-wrap: wrap; gap: .375rem; margin-top: .375rem; align-items: center; }
+.volver-p { margin: .5rem 0 0; font-size: .9375rem; }
+.trampas li { display: grid; gap: .25rem; }
+.trampas .app { font-size: .8125rem; font-weight: 700; color: var(--tenue); text-transform: uppercase; letter-spacing: .03em; }
+@media print { mark.hueco { background: none; color: #000; border-bottom: 1px dashed #000; } .ej { background: none !important; } .plantilla, .norma { break-inside: avoid; } }
 @media (min-width: 900px) {
   #app { max-width: 72rem; }
   #app.con-lista .medio { display: grid; grid-template-columns: 19rem 1fr; gap: 1.25rem; align-items: start; }
@@ -386,7 +411,7 @@ jag-pie.jagp .jagp-a:hover { color: var(--jagt-tinta); }
 <script>
 (function () {
   'use strict';
-  var VERSION = '1.4 · 22/11/2026';
+  var VERSION = '1.5 · 05/12/2026';
   var UTIL = {}, ORDEN = [], EN_CAMINO = [], ESCENAS = {}, PRUEBA = window.F1_PRUEBA || null;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -407,7 +432,7 @@ jag-pie.jagp .jagp-a:hover { color: var(--jagt-tinta); }
     power: 'M12 2v10m6.4-6.4a9 9 0 1 1-12.8 0', red: 'M2 9a15 15 0 0 1 20 0M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0M12 20h.01',
     lento: 'M12 22a10 10 0 1 1 0-20 10 10 0 0 1 0 20zm0-10 4-4', copia: 'M8 8h12v12H8zM4 16V4h12', llave: 'M15 7a4 4 0 1 1-3.5 6L4 20v-3h2v-2h2l3.5-3.5A4 4 0 0 1 15 7z',
     terminal: 'M3 4h18v16H3zM7 9l3 3-3 3m5 0h5', clonar: 'M4 6h7v12H4zm9 0h7v12h-7zM11 12h2', pendrive: 'M8 2h8v7H8zM6 9h12v8a6 6 0 0 1-12 0V9z',
-    cerrar: 'M6 6l12 12M18 6 6 18', ojo: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zm10 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6z', libro: 'M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-5a3 3 0 0 0-3 3', candado: 'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4'
+    cerrar: 'M6 6l12 12M18 6 6 18', correo: 'M3 5h18v14H3zM3 7l9 6 9-6', ojo: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zm10 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6z', libro: 'M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-5a3 3 0 0 0-3 3', candado: 'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4'
   };
   function ico(n, cls) { return '<span class="ic' + (cls ? ' ' + cls : '') + '" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + (P[n] || P.info) + '"/></svg></span>'; }
   var ctx = { u: null, pasos: null };
@@ -725,6 +750,7 @@ jag-pie.jagp .jagp-a:hover { color: var(--jagt-tinta); }
     abrirHoja(u.titulo, h);
   }
   function vistaTabla(u) {
+    if (u.plantillas) { vistaPlantillas(u); return; }
     if (u.ordenes) { vistaOrdenes(u); return; }
     app.className = ''; var s = eu(u.id), q = sinTildes(s.busca || '');
     var filas = (u.filas || []).filter(function (f) { return !q || sinTildes(u.columnas.map(function (c) { return f[c.id]; }).join(' ') + ' ' + (f.claves || '')).indexOf(q) >= 0; });
@@ -753,6 +779,46 @@ jag-pie.jagp .jagp-a:hover { color: var(--jagt-tinta); }
     if (u.fuentes) h += '<p class="nota">' + tx(u.fuentes) + '</p>';
     app.innerHTML = h + '</main>';
     var i = $('#busca-t'); if (i) i.addEventListener('input', function () { s.busca = i.value; guardar(); var pos = i.selectionStart; vistaTabla(u); var j = $('#busca-t'); j.focus(); try { j.setSelectionRange(pos, pos); } catch (e) {   } });
+  }
+  function huecosHTML(t) { return esc(t).replace(/\[([^\]\n]+)\]/g, '<mark class="hueco">[$1]</mark>'); }
+  function sinHuecos(t) { return String(t || '').replace(/\[([^\]\n]+)\]/g, '$1'); }
+  function btnCopiarTexto(t, que) { var e = esc(t); return '<button type="button" class="k peq copiar-o no-imprimir" data-copiar="' + e + '" aria-label="Copiar ' + que + '">' + ico('copia') + '<span class="est" data-t="Copiar ' + que + '">Copiar ' + que + '</span></button>'; }
+  function vistaPlantillas(u) {
+    app.className = '';
+    var ind = [['normas', 'Las 5 normas'], ['plantillas', 'Plantillas'], ['antes', 'Antes de enviar'], ['trampas', 'Trampas']];
+    var h = cab('<a class="k ico peq plana" href="#/" aria-label="Volver al inicio">' + ico('atras') + '</a>', esc(u.titulo), '<button type="button" class="k ico peq plana" data-accion="imprimir" aria-label="Imprimir">' + ico('impr') + '</button><button type="button" class="k ico peq plana" data-accion="menu" data-u="' + u.id + '" aria-label="Más opciones">' + ico('menu') + '</button>') +
+      '<main class="cuerpo plantillas-v"><h2 class="imprimir-titulo">F1 · ' + esc(u.titulo) + ' (revisado: ' + esc(u.revisado) + ')</h2>' +
+      (u.intro ? '<p style="margin:0">' + tx(u.intro) + '</p>' : '') +
+      '<nav class="indice-o no-imprimir" aria-label="Partes">' + ind.map(function (x) { return '<a class="k peq" href="#' + u.id + '/' + x[0] + '">' + x[1] + '</a>'; }).join('') + '</nav>';
+    h += '<section class="grupo-o" id="g-normas"><h2>Las 5 normas</h2><ol class="normas">' + (u.normas || []).map(function (n, i) {
+      return '<li class="tarjeta norma" id="o-' + esc(n.id) + '"><h3><span class="num" aria-hidden="true">' + (i + 1) + '</span>' + tx(n.t) + '</h3>' +
+        '<p class="ej bien">' + ico('ok') + '<span><span class="sr">Bien: </span>' + tx(n.bien) + '</span></p>' +
+        '<p class="ej mal">' + ico('cerrar') + '<span><span class="sr">Mal: </span>' + tx(n.mal) + '</span></p>' +
+        (n.mas ? '<p class="nota">' + tx(n.mas) + '</p>' : '') + '</li>';
+    }).join('') + '</ol></section>';
+    var sits = u.situaciones || [];
+    h += '<section class="grupo-o" id="g-plantillas"><h2>Seis correos para copiar</h2>' + (u.comoPlantillas ? '<p class="nota">' + tx(u.comoPlantillas) + '</p>' : '') +
+      '<nav class="sits no-imprimir" aria-label="Situaciones">' + sits.map(function (x, i) { return '<a class="k ancha" href="#' + u.id + '/' + esc(x.id) + '"><span class="num" aria-hidden="true">' + (i + 1) + '</span><span><span class="tt">' + esc(x.titulo) + '</span></span><span class="der">' + ico('sig') + '</span></a>'; }).join('') + '</nav>';
+    sits.forEach(function (x, i) {
+      h += '<section class="tarjeta plantilla" id="o-' + esc(x.id) + '"><h3><span class="num" aria-hidden="true">' + (i + 1) + '</span>' + esc(x.titulo) + '</h3>' +
+        (x.cuando ? '<p class="cuando">' + tx(x.cuando) + '</p>' : '') + (x.para ? '<p class="para-p">' + tx(x.para) + '</p>' : '') + (x.primero ? '<p class="aviso ambar">' + ico('alerta') + '<span>' + tx(x.primero) + '</span></p>' : '');
+      (x.textos || []).forEach(function (t) {
+        h += '<div class="texto-pl">' + (t.titulo ? '<h4>' + esc(t.titulo) + '</h4>' : '') + (t.primero ? '<p class="aviso ambar">' + ico('alerta') + '<span>' + tx(t.primero) + '</span></p>' : '') +
+          '<div class="campo"><span class="et">Asunto</span>' + (t.asunto ? '<div class="caja asunto-p">' + huecosHTML(t.asunto) + '</div><div class="botones-p">' + btnCopiarTexto(t.asunto, 'asunto') + '</div>' : '<p class="nota">' + tx(t.asuntoNota || '') + '</p>') + '</div>' +
+          '<div class="campo"><span class="et">Mensaje</span><div class="caja cuerpo-p">' + huecosHTML(t.cuerpo) + '</div><div class="botones-p">' + btnCopiarTexto(t.cuerpo, 'mensaje') + botonVoz(sinHuecos(t.cuerpo)) + '</div></div></div>';
+      });
+      h += (x.nota ? '<p class="nota">' + tx(x.nota) + '</p>' : '') + '<p class="volver-p no-imprimir"><a href="#' + u.id + '/antes">Antes de enviar ↓</a> · <a href="#' + u.id + '/plantillas">Las seis ↑</a></p></section>';
+    });
+    h += '</section>';
+    h += '<section class="grupo-o" id="g-antes"><h2>Antes de enviar: 10 segundos</h2><div class="tarjeta"><ul class="lista-c">' + (u.antes || []).map(function (t, i) {
+      return '<li><label class="casilla"><input type="checkbox" data-antes="' + i + '"><span>' + tx(t) + '</span></label></li>';
+    }).join('') + '</ul></div></section>';
+    h += '<section class="grupo-o" id="g-trampas"><h2>Trampas vistas de verdad</h2><ul class="trampas">' + (u.trampas || []).map(function (t) {
+      return '<li class="tarjeta"><span class="app">' + esc(t.app) + '</span><span>' + tx(t.t) + '</span></li>';
+    }).join('') + '</ul></section>';
+    if (u.fuentes) h += '<p class="nota">' + tx(u.fuentes) + '</p>';
+    app.innerHTML = h + '</main>';
+    var ancla = (location.hash.split('/')[1] || ''); if (ancla) { var el = document.getElementById('o-' + ancla) || document.getElementById('g-' + ancla); if (el && el.scrollIntoView) setTimeout(function () { el.scrollIntoView({ block: 'start' }); }, 0); }
   }
   var SEM = { v: 'solo mira', a: 'cambia algo', r: 'puede borrar datos' };
   function ordenesDe(f) { return [].concat(f.orden || []); }
@@ -906,7 +972,7 @@ jag-pie.jagp .jagp-a:hover { color: var(--jagt-tinta); }
   }
   function atrasDiag() { if (vistas > 1) history.back(); else location.hash = '#/'; }
   function copiar(t, b) {
-    function hecho() { var s = b && b.querySelector('.est'); if (s) { s.textContent = 'Copiado'; setTimeout(function () { s.textContent = 'Copiar'; }, 1800); } }
+    function hecho() { var s = b && b.querySelector('.est'); if (s) { s.textContent = 'Copiado'; setTimeout(function () { s.textContent = s.getAttribute('data-t') || 'Copiar'; }, 1800); } }
     function aMano() { var a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); hecho(); } catch (e) {   } a.remove(); }
     window.__copiado = t;
     try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(hecho, aMano); else aMano(); } catch (e) { aMano(); }
@@ -1003,7 +1069,7 @@ jag-pie.jagp .jagp-a:hover { color: var(--jagt-tinta); }
     if (i >= ps.length - 1) location.hash = '#' + u.id + '/fin'; else location.hash = '#' + u.id + '/paso/' + ps[i + 1].id;
   }
   var F1 = window.F1 = {
-    revisado: 'nov. 2026', glosario: {},
+    revisado: 'dic. 2026', glosario: {},
     registrar: function (u) { UTIL[u.id] = u; if (ORDEN.indexOf(u.id) < 0) ORDEN.push(u.id); ORDEN.sort(); },
     enCamino: function (lista) { EN_CAMINO = lista; },
     escena: function (id, e) { ESCENAS[id] = e; },
@@ -3158,6 +3224,88 @@ F1.registrar({
     'sistema de archivos': 'La forma de organizar los archivos en una unidad (exFAT, FAT32, NTFS). Cada aparato entiende unos: por eso se elige según dónde se va a usar.'
   }
 });
+F1.registrar({
+  id: 'U12', tipo: 'chuleta', icono: 'correo', plantillas: true,
+  titulo: 'Escribir a la empresa', corto: 'Las 5 normas del correo y seis correos para copiar', tiempo: '1 min',
+  revisado: 'dic. 2026', version: 'Gmail y Outlook en la web (27/11/2026)',
+  claves: ['correo', 'email', 'e-mail', 'mail', 'gmail', 'outlook', 'plantillas', 'escribir', 'empresa', 'practicas', 'tutora', 'tutor',
+    'faltar', 'falto', 'llego tarde', 'retraso', 'adjuntar', 'adjunto', 'enlace', 'documento', 'convocatoria', 'reunion', 'invitacion',
+    'phishing', 'sospechoso', 'fraude', 'asunto', 'firma', 'saludo'],
+  intro: 'Para escribir a tu tutora de empresa, a tu jefe o a un cliente. **Copia la plantilla y cambia todo lo que va entre [corchetes] por tus datos (los corchetes también se borran).** Antes de enviar, mira la lista de abajo.',
+  normas: [
+    { id: 'n-asunto', t: 'El asunto dice de qué va', bien: 'Asunto: **Hoy llego a las 10:00**', mal: 'Asunto: **Hola** (o sin asunto)', mas: 'Así se entiende sin abrir el correo.' },
+    { id: 'n-saludo', t: 'Saludo y despedida', bien: 'Arriba: **Buenos días, Carmen:** · Abajo: **Un saludo,**', mal: 'Empieza con «mañana no voy» y se acaba ahí.', mas: 'En una empresa, un correo empieza y acaba con educación.' },
+    { id: 'n-corto', t: 'Corto y claro, sin MAYÚSCULAS', bien: '¿Puedo instalar el programa en el PC 3?', mal: 'NECESITO AYUDA YA!!!', mas: 'Una idea en cada frase. En mayúsculas parece que gritas.' },
+    { id: 'n-firma', t: 'Firma con tu nombre y tu curso', bien: '**Sara Ruiz Gómez** · 1.º SMR', mal: 'Sin nombre, o solo la firma que pone el móvil.', mas: 'Así saben quién eres, aunque no tengan tu dirección guardada.' },
+    { id: 'n-va', t: 'Lo que dices que va, va', bien: '«Te adjunto el parte» y abajo está el archivo 📎 **parte.pdf**.', mal: '«Te adjunto el parte» y no hay ningún archivo.', mas: 'Y va a quien tiene que ir: quien tiene que contestar, en **Para**; quien solo tiene que enterarse, en **CC** (con copia).' }
+  ],
+  comoPlantillas: 'Toca tu situación y abre un correo nuevo (en Outlook, «Correo nuevo»). Copia el asunto y pégalo; vuelve, copia el mensaje y pégalo. Luego cambia lo de [corchetes].',
+  situaciones: [
+    { id: 'presentarte', titulo: 'Preséntate a tu tutora de empresa', cuando: 'Unos días antes de empezar las prácticas.',
+      para: '**Para:** tu tutora de empresa (su dirección te la da tu tutor o tutora del instituto). **CC (con copia):** tu tutor o tutora del instituto.',
+      textos: [{ asunto: 'Prácticas en la empresa: [tu nombre y apellidos]',
+        cuerpo: 'Buenos días, [nombre de tu tutora]:\n\nSoy [tu nombre y apellidos], de [tu curso], en [nombre de tu instituto]. Empiezo las prácticas en [nombre de la empresa] el [día] a las [hora].\n\n¿Tengo que llevar algo el primer día?\n\nUn saludo,\n[tu nombre y apellidos]\n[tu curso] · [nombre de tu instituto]\n[tu teléfono]' }],
+      nota: 'Si en dos días no te contesta, díselo a tu tutor o tutora del instituto.' },
+    { id: 'faltar', titulo: 'Avisa de que faltas o llegas tarde', cuando: 'En cuanto lo sepas, antes de tu hora de entrada.',
+      para: '**Para:** tu tutora de empresa. **CC (con copia):** tu tutor o tutora del instituto.',
+      primero: 'Si es el mismo día, llama también por teléfono: un correo puede tardar en leerse.',
+      textos: [
+        { titulo: 'Si llegas tarde', asunto: 'Hoy llego a las [hora]: [tu nombre y apellidos]',
+          cuerpo: 'Buenos días, [nombre de tu tutora]:\n\nHoy llego a las [hora] porque [el motivo: se ha averiado el autobús, tengo cita con el médico…].\n\nPerdona el retraso.\n\nUn saludo,\n[tu nombre y apellidos]\n[tu curso]' },
+        { titulo: 'Si faltas', asunto: 'Hoy no puedo ir: [tu nombre y apellidos]',
+          cuerpo: 'Buenos días, [nombre de tu tutora]:\n\nHoy no puedo ir a las prácticas porque [el motivo: no me encuentro bien, tengo cita con el médico…].\n\nCuando tenga el justificante, te lo envío.\n\nUn saludo,\n[tu nombre y apellidos]\n[tu curso]' }
+      ],
+      nota: 'El justificante es el papel que dice por qué faltaste (el del médico, por ejemplo).' },
+    { id: 'preguntar', titulo: 'Pregunta lo que no entiendes', cuando: 'Cuando no puedes preguntar en persona. Antes, pruébalo tú una vez.',
+      para: '**Para:** la persona que te dio la tarea.',
+      textos: [{ asunto: 'Duda sobre [la tarea]',
+        cuerpo: 'Hola, [nombre]:\n\nEstoy con [la tarea], en [qué equipo o qué programa]. He probado [lo que has hecho] y pasa esto: [lo que pasa, o el mensaje de error copiado].\n\n¿[Tu pregunta, en una frase]?\n\nMuchas gracias,\n[tu nombre y apellidos]\n[tu curso]' }],
+      nota: 'Una pregunta en cada correo. Si sale un error, copia el mensaje tal cual o pon una captura.' },
+    { id: 'documento', titulo: 'Envía un documento', cuando: 'Un parte de prácticas, una ficha, un informe…',
+      para: '**Para:** la persona que te lo pide.',
+      textos: [
+        { titulo: 'Con el archivo adjunto', primero: 'Primero, pon el archivo: pulsa el clip 📎 y elígelo. Después, copia el asunto y el mensaje.',
+          asunto: 'Envío [qué documento]: [tu nombre y apellidos]',
+          cuerpo: 'Hola, [nombre]:\n\nTe adjunto [qué documento: el parte de la semana 3, la ficha del cliente…].\n\nUn saludo,\n[tu nombre y apellidos]\n[tu curso]' },
+        { titulo: 'Con un enlace (si pesa mucho o está en Drive)', primero: 'Primero, comparte el archivo en Drive con su correo y copia el enlace.',
+          asunto: 'Envío [qué documento]: [tu nombre y apellidos]',
+          cuerpo: 'Hola, [nombre]:\n\nTe envío el enlace a [qué documento]:\n[pega aquí el enlace]\n\nLo he compartido con tu correo para que puedas abrirlo.\n\nUn saludo,\n[tu nombre y apellidos]\n[tu curso]' }
+      ] },
+    { id: 'convocatoria', titulo: 'Contesta a una convocatoria', cuando: 'Te invitan a una reunión o a una videollamada.',
+      para: 'Pulsa «Responder» en el correo que te ha llegado: en **Para** ya sale quien te invita, y el asunto también sale solo.',
+      primero: 'Si es una invitación de calendario, en Gmail sale una tarjeta con «Sí», «No» y «Quizás»: pulsa primero la tuya. Con «Sí», ya está (el correo, solo si te lo piden). Si no puedes ir, pulsa «No» y escribe también el correo.',
+      textos: [
+        { titulo: 'Si vas', asuntoNota: 'No lo cambies: es el que sale al pulsar «Responder» (empieza por «Re:»).',
+          cuerpo: 'Hola, [nombre]:\n\nPerfecto, allí estaré el [día] a las [hora].\n\nUn saludo,\n[tu nombre y apellidos]\n[tu curso]' },
+        { titulo: 'Si no puedes ir', asuntoNota: 'No lo cambies: es el que sale al pulsar «Responder» (empieza por «Re:»).',
+          cuerpo: 'Hola, [nombre]:\n\nEl [día] a las [hora] no puedo ir porque [el motivo: tengo cita con el médico…].\n\n¿Podemos verlo [otro día o por videollamada]?\n\nUn saludo,\n[tu nombre y apellidos]\n[tu curso]' }
+      ] },
+    { id: 'sospechoso', titulo: 'Avisa de un correo sospechoso', cuando: 'Te piden tu contraseña, un pago o que abras algo deprisa. **No pulses sus enlaces, no abras sus archivos y no le contestes.**',
+      primero: 'Si ya pulsaste el enlace, cierra esa página sin escribir nada. Si escribiste tu contraseña, cámbiala ahora. Si pagaste o diste tu tarjeta, llama hoy a tu banco. Y avisa hoy: se puede solucionar.',
+      para: '**Para:** tu tutora de empresa. **CC (con copia):** quien lleve la informática, si lo sabes.',
+      textos: [{ primero: 'Toca el correo raro en tu lista para verlo (sin pulsar nada de dentro) y pulsa «Reenviar». Borra el asunto que sale y pega este. Escribe tu mensaje arriba, antes del correo raro.',
+        asunto: 'Correo sospechoso de [quién dice ser]',
+        cuerpo: 'Hola, [nombre]:\n\nMe ha llegado este correo de [quién dice ser]. Me pide [lo que pide: mi contraseña, un pago…].\n\nYo [elige una y borra las otras: no he pulsado nada / he pulsado el enlace / he escrito mi contraseña]. ¿Qué hago con él?\n\nUn saludo,\n[tu nombre y apellidos]\n[tu curso]' }],
+      nota: 'Después, avisa también a Gmail o a Outlook de que es «phishing» (un correo falso para robarte datos): en Gmail, el botón ⋮ del mensaje › «Denunciar phishing»; en Outlook, «…» › «Informar sobre phishing».' }
+  ],
+  antes: [
+    '**Para:** la persona que tiene que contestar. Mira su dirección letra a letra. En **CC** (con copia), quien solo tiene que enterarse.',
+    '**Asunto:** dice de qué va.',
+    '**Saludo** arriba y **despedida** abajo.',
+    'No queda ningún corchete, ni en el asunto ni en el mensaje: todo lo de [corchetes] ya son tus datos.',
+    'Corto y claro, sin MAYÚSCULAS.',
+    '**Firma:** tu nombre y tu curso. Si el móvil pone otra firma solo, bórrala.',
+    'Si dice «te adjunto», el archivo 📎 está. Si dice «el enlace», el enlace está.'
+  ],
+  trampas: [
+    { app: 'Gmail', t: 'Después de pulsar «Enviar», mira en **«Enviados»**. Si el correo sigue en «Borradores», no ha salido: ábrelo y pulsa «Enviar» otra vez.' },
+    { app: 'Gmail', t: 'Las respuestas rápidas de Gmail («Perfecto, allí estaré.», «He recibido el correo.») no llevan saludo ni firma. Escribe tú el correo, o usa una plantilla de aquí.' },
+    { app: 'Gmail', t: 'Si unos minutos después te llega un correo automático de «Mail Delivery Subsystem» que dice «No se ha encontrado la dirección», tu correo no ha llegado. Mira la dirección letra a letra y envíalo otra vez.' },
+    { app: 'Cuenta del instituto', t: 'Al escribir a alguien de fuera del instituto, sale un aviso amarillo: «Ten cuidado al usar o compartir información confidencial.» Es normal: mira que la dirección de **Para** es la buena y pulsa «Enviar». Los correos que llegan de fuera llevan la etiqueta «External» (quiere decir «de fuera»).' },
+    { app: 'Outlook en el navegador', t: 'En «Para», escribe la dirección y pon **;** detrás, o toca la que te sugiere. Está bien cuando sale en una cajita con ✕. Con Intro solo no vale: «Enviar» se queda gris.' }
+  ],
+  fuentes: 'Los botones y los avisos, de Gmail (cuenta del instituto y personal) y Outlook.com en la web, vistos el 27/11/2026. Las 5 normas son las de las sesiones de correo (Net-IC y SMR-Correo).'
+});
 F1.enCamino([
   { id: 'U01', tipo: 'guia', icono: 'win', titulo: 'Instalar Windows 11 desde cero' },
   { id: 'U02', tipo: 'chuleta', icono: 'tecla', titulo: 'Teclas de BIOS y de arranque' },
@@ -3169,7 +3317,8 @@ F1.enCamino([
   { id: 'U08', tipo: 'diagnostico', icono: 'red', titulo: 'Sin Internet', claves: ['wifi', 'red', 'internet'] },
   { id: 'U09', tipo: 'diagnostico', icono: 'lento', titulo: 'El PC va lento', claves: ['lento', 'rendimiento'] },
   { id: 'U10', tipo: 'guia', icono: 'clonar', titulo: 'Clonar un disco a un SSD', claves: ['clonar', 'ssd', 'disco'] },
-  { id: 'U11', tipo: 'guia', icono: 'pendrive', titulo: 'Formatear un pendrive o un disco', claves: ['formatear', 'pendrive', 'disco'] }
+  { id: 'U11', tipo: 'guia', icono: 'pendrive', titulo: 'Formatear un pendrive o un disco', claves: ['formatear', 'pendrive', 'disco'] },
+  { id: 'U12', tipo: 'chuleta', icono: 'correo', titulo: 'Escribir a la empresa', claves: ['correo', 'plantillas', 'empresa'] }
 ]);
 F1.arrancar();
 (function () {
